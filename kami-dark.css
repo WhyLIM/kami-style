@@ -1,0 +1,725 @@
+/* ============================================================
+   Kami 紙 · Typora Dark Theme
+   基于 Kami 设计系统 v1.1.0 · Deep Dark 变体
+   深暖底色，油墨蓝点缀，保留暖调克制
+   ============================================================ */
+
+@import "./kami.css";
+
+/* ---------- CSS Variables · Dark 覆盖 ---------- */
+:root {
+  /* 画布 · Canvas — Deep Dark #141413，保留橄榄底色 */
+  --bg-parchment: #141413;
+  --bg-ivory: #30302E;
+  --bg-warm-sand: #2a2a27;
+
+  /* 主调 · Brand — 深色底上用亮变体 */
+  --brand: #2D5A8A;
+  --brand-light: #4a7db5;
+  --dark-surface: #30302E;
+
+  /* 中性 · Warm Neutrals — 暖调提升 */
+  --text-near-black: #e8e6dc;
+  --text-dark-warm: #c8c5ba;
+  --text-olive: #9c9a90;
+  --text-stone: #7a786e;
+
+  /* Tag Tints · 暗色变体 */
+  --tag-08: #1e2028;
+  --tag-14: #222530;
+  --tag-18: #252833;
+  --tag-22: #2a2e3c;
+  --tag-30: #313648;
+
+  /* 功能色 */
+  --error: #d04848;
+  --success: #5a9a6a;
+  --warning: #c5a84d;
+  --border-warm: #333330;
+
+  /* 阴影 · 暗色下 whisper 稍重 */
+  --ring-warm: 0 0 0 1px var(--border-warm);
+  --ring-brand: 0 0 0 1px var(--brand);
+  --whisper-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+
+  /* ---- Typora 内置 UI 变量 · Dark 覆盖 ---- */
+  --bg-color: #141413;
+  --text-color: #c8c5ba;
+  --side-bar-bg-color: #30302E;
+  --control-text-color: #7a786e;
+  --active-file-bg-color: #252833;
+  --active-file-border-color: #4a7db5;
+  --active-file-text-color: #4a7db5;
+  --item-hover-bg-color: #2a2a27;
+  --select-text-bg-color: #313648;
+  --window-border: 1px solid #333330;
+  --code-block-bg-color: #30302E;
+  --rawblock-edit-panel-bd: #30302E;
+  --footer-box: #7a786e;
+  --highlight-color: #4a7db5;
+  --fg-color: #c8c5ba;
+  --fg-hover-color: #e8e6dc;
+}
+
+/* ---------- 基础重置 · Dark ---------- */
+html,
+body {
+  background-color: var(--bg-parchment) !important;
+  color: var(--text-dark-warm);
+}
+
+#write {
+  background-color: var(--bg-parchment);
+  color: var(--text-dark-warm);
+}
+
+/* ---------- 标题 · Dark ---------- */
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  color: var(--text-near-black);
+}
+
+#write h1 {
+  color: var(--brand-light);
+}
+
+#write h4 {
+  color: var(--text-dark-warm);
+}
+
+#write h5 {
+  color: var(--text-olive);
+}
+
+#write h6 {
+  color: var(--text-stone);
+}
+
+/* ---------- 正文 · Dark ---------- */
+#write p {
+  color: var(--text-dark-warm);
+}
+
+#write > p:first-of-type {
+  color: var(--text-near-black);
+}
+
+/* ---------- 强调 · Dark ---------- */
+#write strong {
+  color: var(--text-near-black);
+}
+
+#write em {
+  color: var(--text-olive);
+}
+
+#write strong em,
+#write em strong {
+  color: var(--brand-light);
+}
+
+/* ---------- 数字强调 · Dark ---------- */
+#write strong[data-number],
+#write .md-num {
+  color: var(--brand-light);
+}
+
+/* ---------- 链接 · Dark ---------- */
+#write a {
+  color: var(--brand-light);
+  border-bottom-color: var(--tag-30);
+}
+
+#write a:hover {
+  color: #6a9fd8;
+  border-bottom-color: #6a9fd8;
+}
+
+/* ---------- 引用 · Dark ---------- */
+#write blockquote {
+  border-left-color: var(--brand);
+  background-color: var(--bg-ivory);
+  color: var(--text-olive);
+}
+
+#write blockquote p {
+  color: var(--text-olive);
+}
+
+#write blockquote strong {
+  color: var(--brand-light);
+}
+
+/* ---------- 列表 · Dark ---------- */
+#write ol li::marker {
+  color: var(--brand-light);
+}
+
+/* ---------- 行内代码 · Dark ---------- */
+#write code,
+tt {
+  background-color: var(--bg-warm-sand);
+  color: var(--brand-light);
+  border-color: var(--border-warm);
+}
+
+/* ---------- 代码块 · Dark ---------- */
+#write .md-fences {
+  background-color: var(--bg-ivory);
+  color: var(--text-dark-warm);
+}
+
+.md-fences .code-tooltip {
+  background-color: var(--bg-ivory);
+}
+
+/* CodeMirror 编辑器背景 · Dark */
+.cm-s-inner.CodeMirror {
+  background-color: var(--bg-ivory);
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .CodeMirror-gutters {
+  background: var(--bg-ivory);
+  color: var(--text-stone);
+  border: none;
+}
+
+.cm-s-inner .CodeMirror-linenumber {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .CodeMirror-guttermarker {
+  color: var(--text-olive);
+}
+
+.cm-s-inner .CodeMirror-guttermarker-subtle {
+  color: var(--text-stone);
+}
+
+/* 光标 · Dark */
+.cm-s-inner .CodeMirror-cursor {
+  border-left: 1px solid var(--text-dark-warm);
+}
+
+.cm-s-inner div.CodeMirror-cursor {
+  border-left: 1px solid var(--brand-light);
+}
+
+/* 选中文字 · Dark */
+.cm-s-inner .CodeMirror-selected {
+  background: var(--tag-22) !important;
+}
+
+.cm-s-inner .CodeMirror-selectedtext {
+  background: var(--tag-22) !important;
+}
+
+.cm-s-inner.CodeMirror-focused div.CodeMirror-selected {
+  background: var(--tag-22);
+}
+
+.cm-s-inner .CodeMirror-line::selection,
+.cm-s-inner .CodeMirror-line > span::selection,
+.cm-s-inner .CodeMirror-line > span > span::selection {
+  background: var(--tag-22);
+}
+
+/* ---------- 语法高亮 · 暗色暖调 ---------- */
+.cm-s-inner .cm-keyword {
+  color: var(--brand-light);
+  font-weight: 500;
+}
+
+.cm-s-inner .cm-comment {
+  color: var(--text-stone);
+  font-style: italic;
+}
+
+.cm-s-inner .cm-string {
+  color: #b5a67a;
+}
+
+.cm-s-inner .cm-string-2 {
+  color: #a5966a;
+}
+
+.cm-s-inner .cm-number {
+  color: var(--brand-light);
+}
+
+.cm-s-inner .cm-tag {
+  color: var(--brand-light);
+}
+
+.cm-s-inner .cm-attribute {
+  color: var(--text-olive);
+}
+
+.cm-s-inner .cm-variable {
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .cm-variable-2 {
+  color: #8a9a6a;
+}
+
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-type {
+  color: #a59a7a;
+}
+
+.cm-s-inner .cm-def {
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .cm-operator {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .cm-builtin {
+  color: #b5a67a;
+}
+
+.cm-s-inner .cm-property {
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .cm-atom {
+  color: var(--brand-light);
+}
+
+.cm-s-inner .cm-meta {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .cm-qualifier {
+  color: var(--text-olive);
+}
+
+.cm-s-inner .cm-bracket {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .cm-link {
+  color: var(--brand-light);
+  text-decoration: underline;
+}
+
+.cm-s-inner .cm-error {
+  color: var(--error);
+}
+
+.cm-s-inner .CodeMirror-matchingbracket {
+  text-decoration: underline;
+  color: var(--brand-light) !important;
+}
+
+/* ---------- 表格 · Dark ---------- */
+#write thead {
+  background-color: var(--bg-warm-sand);
+}
+
+#write th {
+  color: var(--text-near-black);
+}
+
+#write td {
+  color: var(--text-dark-warm);
+}
+
+#write tbody tr:hover {
+  background-color: var(--bg-warm-sand);
+}
+
+/* ---------- 图片 · Dark ---------- */
+#write .image-caption {
+  color: var(--text-stone);
+}
+
+/* ---------- 任务列表 · Dark ---------- */
+#write .task-list-item input[type="checkbox"] {
+  accent-color: var(--brand-light);
+}
+
+/* 任务列表复选框样式 */
+.md-task-list-item:hover > input:before,
+input[type='checkbox']:hover:before {
+  background-color: var(--bg-warm-sand);
+}
+
+.task-list-item input::before {
+  border: 1.2px solid var(--brand-light);
+  background-color: var(--bg-parchment);
+}
+
+.task-list-item input:checked::before {
+  color: var(--bg-parchment);
+  font-weight: 600;
+  background-color: var(--brand-light);
+}
+
+.task-list-done {
+  color: var(--text-stone);
+}
+
+/* ---------- 标记高亮 · Dark ---------- */
+#write mark {
+  background-color: var(--tag-22);
+  color: var(--text-near-black);
+}
+
+/* ---------- 脚注 · Dark ---------- */
+#write .footnote {
+  color: var(--text-stone);
+}
+
+#write .footnotes {
+  color: var(--text-stone);
+}
+
+#write .md-footnote {
+  color: var(--text-stone);
+  background-color: var(--bg-ivory);
+}
+
+/* ---------- 数学公式 · Dark ---------- */
+#write .math-block {
+  background-color: var(--bg-ivory);
+  border-color: var(--border-warm);
+}
+
+/* ---------- 目录 · Dark ---------- */
+#write .md-toc-content {
+  color: var(--text-dark-warm);
+}
+
+#write .md-toc-content a {
+  color: var(--text-dark-warm);
+}
+
+#write .md-toc-content a:hover {
+  color: var(--brand-light);
+}
+
+/* ---------- YAML Front Matter · Dark ---------- */
+#write pre.md-meta-block {
+  background-color: var(--bg-ivory) !important;
+  color: var(--text-stone);
+}
+
+/* ---------- 删除线 · Dark ---------- */
+#write del {
+  color: var(--text-stone);
+}
+
+/* ---------- 上标 / 下标 · Dark ---------- */
+#write sup,
+#write sub {
+  color: var(--text-stone);
+}
+
+/* ============================================================
+   UI 元素 · Dark
+   ============================================================ */
+
+/* 源码模式 */
+#typora-source {
+  background-color: var(--bg-parchment);
+  color: var(--text-dark-warm);
+}
+
+#toggle-sourceview-btn {
+  background: var(--bg-parchment) !important;
+}
+
+#toggle-sourceview-btn:hover {
+  background: var(--bg-warm-sand);
+}
+
+/* 源码模式语法高亮 */
+.cm-s-typora-default .cm-header {
+  color: var(--brand-light);
+}
+
+.cm-s-typora-default .cm-link {
+  color: var(--brand-light);
+}
+
+/* Admonition · Dark */
+#write .md-alert-note {
+  background-color: var(--tag-08);
+  border-left-color: var(--brand);
+}
+
+#write .md-alert-warning {
+  background-color: #2a2718;
+  border-left-color: var(--warning);
+}
+
+#write .md-alert-important {
+  background-color: var(--tag-14);
+  border-left-color: var(--brand-light);
+}
+
+#write .md-alert-caution {
+  background-color: #2a1c1c;
+  border-left-color: var(--error);
+}
+
+#write .md-alert-tip {
+  background-color: #1c2a1f;
+  border-left-color: var(--success);
+}
+
+/* 代码块语言标签 · Dark */
+#write pre.md-fences .md-lang {
+  color: var(--text-stone);
+  background-color: var(--bg-warm-sand);
+}
+
+/* Mermaid · Dark */
+#write .md-diagram-panel {
+  background-color: var(--bg-ivory);
+  border-color: var(--border-warm);
+}
+
+/* 大纲 · Dark */
+#outline-content,
+.outline-content {
+  color: var(--text-dark-warm);
+}
+
+#outline-content .outline-item.active,
+.outline-content .outline-item.active {
+  color: var(--brand-light);
+  background-color: var(--tag-18);
+}
+
+#outline-content .outline-item:hover,
+.outline-content .outline-item:hover {
+  background-color: var(--bg-warm-sand);
+}
+
+/* 模态弹窗 · Dark */
+.modal-dialog {
+  background-color: var(--bg-ivory);
+}
+
+.modal-dialog .modal-header {
+  color: var(--text-near-black);
+}
+
+.modal-dialog .btn-primary {
+  background-color: var(--brand);
+  color: var(--bg-ivory);
+}
+
+.modal-dialog .btn-primary:hover {
+  background-color: var(--brand-light);
+}
+
+.modal-dialog .btn-default {
+  background-color: var(--bg-warm-sand);
+  color: var(--text-dark-warm);
+}
+
+/* 按钮通用 */
+.btn:hover,
+.button-hover,
+.md-image-btn:hover {
+  background-color: var(--bg-warm-sand) !important;
+  color: var(--text-dark-warm);
+}
+
+.menu-style-btn:hover {
+  background-color: var(--bg-warm-sand);
+}
+
+/* 快速打开 · Dark */
+#typora-quick-open-input {
+  background-color: var(--bg-parchment);
+  border-color: var(--border-warm);
+}
+
+#typora-quick-open-input input {
+  color: var(--text-dark-warm);
+}
+
+/* 拖拽提示 · Dark */
+#write .drop-overlay {
+  background-color: var(--tag-08);
+  border-color: var(--brand-light);
+}
+
+/* 链接预览 · Dark */
+#ty-tooltip {
+  color: var(--text-dark-warm);
+  background-color: var(--bg-warm-sand);
+  border-color: var(--border-warm);
+}
+
+/* 弹窗 · Dark */
+.footnote-tooltip {
+  color: var(--text-dark-warm);
+  background-color: var(--bg-warm-sand);
+  border-color: var(--border-warm);
+}
+
+/* 搜索框 · Dark */
+#file-library-search-input {
+  background-color: var(--bg-warm-sand);
+  border-color: var(--border-warm);
+  color: var(--text-dark-warm);
+}
+
+/* 滚动条 · Dark */
+::-webkit-scrollbar-thumb {
+  background-color: var(--bg-warm-sand);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-stone);
+}
+
+/* 选中文本 · Dark */
+::selection {
+  background-color: var(--tag-30);
+  color: var(--text-near-black);
+}
+
+/* 焦点 · Dark */
+*:focus {
+  outline-color: var(--tag-30);
+}
+
+/* Megamenu · Dark */
+.megamenu-menu {
+  box-shadow: none;
+  background-color: var(--bg-ivory);
+}
+
+.megamenu-content,
+.megamenu-opened header {
+  background: var(--bg-parchment);
+  background-image: none;
+}
+
+.megamenu-menu-panel table td:nth-child(1) {
+  background-color: var(--bg-parchment);
+}
+
+.megamenu-menu-panel table td:nth-child(2) {
+  background-color: var(--bg-parchment);
+}
+
+#recent-file-panel-action-btn {
+  background-color: var(--bg-parchment);
+}
+
+/* Preferences · Dark */
+.ty-preferences .window-header {
+  background-color: var(--active-file-bg-color);
+}
+
+.ty-preferences .nav-group-item:hover {
+  background-color: var(--bg-warm-sand);
+}
+
+/* ============================================================
+   Kami 增强效果 · Dark
+   ============================================================ */
+
+#write blockquote h1,
+#write blockquote h2,
+#write blockquote h3,
+#write blockquote h4 {
+  color: var(--brand-light);
+}
+
+#write blockquote code {
+  background-color: var(--bg-warm-sand);
+}
+
+#write blockquote blockquote {
+  border-left-color: var(--text-stone);
+}
+
+#write h1:first-child {
+  color: var(--brand-light);
+}
+
+/* Grid Table · Dark */
+#write .md-grid-board {
+  border-color: var(--border-warm);
+}
+
+#write .md-grid-board td,
+#write .md-grid-board th {
+  border-color: var(--border-warm);
+}
+
+/* 嵌入 · Dark */
+#write .md-embed {
+  border-color: var(--border-warm);
+  background-color: var(--bg-ivory);
+}
+
+/* ============================================================
+   Kami 组件 · 特殊卡片 / Metric / Ghost 按钮 · Dark
+   ============================================================ */
+
+#write blockquote.md-brand-card {
+  border-color: var(--brand);
+  background-color: var(--bg-ivory);
+}
+
+#write strong.md-metric-value {
+  color: var(--brand-light);
+}
+
+.modal-dialog .btn-ghost {
+  color: var(--brand-light);
+  border-color: var(--brand);
+}
+
+.modal-dialog .btn-ghost:hover {
+  background-color: var(--tag-18);
+}
+
+/* 打印 */
+@page {
+  margin: 20mm;
+  background: var(--bg-parchment);
+}
+
+@media print {
+  html,
+  body,
+  #write {
+    background-color: var(--bg-parchment) !important;
+    color: var(--text-dark-warm);
+  }
+
+  #write {
+    padding: 0;
+    max-width: none;
+  }
+
+  #write pre {
+    box-shadow: none;
+    border: 0.5px solid var(--border-warm);
+  }
+
+  #write img {
+    box-shadow: none;
+  }
+
+  #write table {
+    box-shadow: var(--ring-warm);
+  }
+}

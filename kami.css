@@ -1,0 +1,1090 @@
+/* ============================================================
+   Kami 紙 · Typora Theme
+   基于 Kami 设计系统 v1.1.0
+   暖米纸底，油墨蓝点缀，serif 承担层级
+   ============================================================ */
+
+/* ---------- @font-face · 本地字体 ---------- */
+@font-face {
+  font-family: "TsangerJinKai02";
+  src: url("kami/fonts/TsangerJinKai02-W05.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TsangerJinKai02";
+  src: url("kami/fonts/TsangerJinKai02-W04.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Charter";
+  src: url("kami/fonts/charter.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Charter";
+  src: url("kami/fonts/charter.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("kami/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("kami/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- CSS Variables ---------- */
+:root {
+  /* 画布 · Canvas */
+  --bg-parchment: #f5f4ed;
+  --bg-ivory: #faf9f5;
+  --bg-warm-sand: #e8e6dc;
+
+  /* 主调 · Brand */
+  --brand: #1B365D;
+  --brand-light: #2D5A8A;
+  --dark-surface: #30302E;
+
+  /* 中性 · Warm Neutrals */
+  --text-near-black: #141413;
+  --text-dark-warm: #3D3D3A;
+  --text-olive: #504e49;
+  --text-stone: #6b6a64;
+
+  /* Tag Tints · 实色（禁止 rgba） */
+  --tag-08: #EEF2F7;
+  --tag-14: #E4ECF5;
+  --tag-18: #E4ECF5;
+  --tag-22: #D0DCE9;
+  --tag-30: #D6E1EE;
+
+  /* 功能色 */
+  --error: #B53333;
+  --success: #3a6b4a;
+  --warning: #b58a33;
+  --border-warm: #d6d4ca;
+
+  /* 字体 · 与 Kami 原项目保持一致 */
+  --font-serif: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC",
+    "Songti SC", Georgia, Charter, serif;
+  --font-sans: var(--font-serif);
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono",
+    "Consolas", "Liberation Mono", Menlo, monospace;
+
+  /* 圆角尺度 · 4 / 6 / 8 / 12 / 16 / 24 / 32 */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-hero: 32px;
+
+  /* 阴影 · 只用 ring 或 whisper，禁止硬 drop shadow */
+  --ring-warm: 0 0 0 1px var(--border-warm);
+  --ring-brand: 0 0 0 1px var(--brand);
+  --whisper-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+
+  /* 间距刻度 · 基础单位 4pt */
+  --space-xs: 3px;
+  --space-sm: 5px;
+  --space-md: 10px;
+  --space-lg: 20px;
+  --space-xl: 32px;
+  --space-2xl: 60px;
+  --space-3xl: 120px;
+}
+
+/* ---------- 基础重置 ---------- */
+html,
+body {
+  background-color: var(--bg-parchment) !important;
+  color: var(--text-dark-warm);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 写作区域 ---------- */
+#write {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 60px;
+  background-color: var(--bg-parchment);
+  color: var(--text-dark-warm);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* ---------- 标题层级 ---------- */
+/* 所有标题用 serif 500 */
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--text-near-black);
+  line-height: 1.1;
+}
+
+/* Display · 封面页首标题：36–48pt / weight 500 / line 1.10 */
+/* Section H1：18–22pt ≈ 24–29px / weight 500 / line 1.20 */
+#write h1 {
+  font-size: 26px;
+  line-height: 1.1;
+  margin-top: 1.5em;
+  margin-bottom: 0.8em;
+  color: var(--brand);
+  letter-spacing: 0.02em;
+  padding-bottom: 0.4em;
+  border-bottom: 0.5px solid var(--border-warm);
+}
+
+/* Subsection H2：14–16pt ≈ 19–21px / weight 500 / line 1.25 */
+#write h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  margin-top: 1.8em;
+  margin-bottom: 0.7em;
+  color: var(--text-near-black);
+  padding-left: 0;
+  padding-bottom: 0.35em;
+  border-bottom: 0.5px solid var(--border-warm);
+}
+
+/* Item H3：12–13pt ≈ 16–17px / weight 500 / line 1.30 */
+#write h3 {
+  font-size: 17px;
+  line-height: 1.25;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+  color: var(--text-near-black);
+}
+
+/* Body Lead H4：11pt ≈ 15px / weight 500 / line 1.30 */
+#write h4 {
+  font-size: 15px;
+  line-height: 1.3;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+  color: var(--text-dark-warm);
+}
+
+/* Caption H5：8.5–9pt ≈ 12px / weight 400 / line 1.45 */
+#write h5 {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+  color: var(--text-olive);
+}
+
+/* Label H6：7.5–8pt ≈ 11px / weight 600 / line 1.35 */
+#write h6 {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1em;
+  margin-bottom: 0.3em;
+  color: var(--text-stone);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* 超大标题 - 用于封面页 · Display 层级 36–48pt */
+#write h1:first-child {
+  font-size: 48px;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 1em;
+  border-bottom: none;
+  color: var(--brand);
+}
+
+/* ---------- 正文段落 ---------- */
+/* Body · 9.5–10pt ≈ 13–13.3px / weight 400 / line 1.55 */
+#write p {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-dark-warm);
+  margin-bottom: 1em;
+}
+
+/* Body Lead · 11pt ≈ 14.6px / weight 400 / line 1.55 */
+#write > p:first-of-type {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-near-black);
+}
+
+/* ---------- Body Dense · 密排正文 ---------- */
+/* 9–9.2pt ≈ 12–12.3px / weight 400 / line 1.40 */
+/* 用于简历、一页纸、索引卡等紧凑场景 */
+#write .md-density-compact p,
+#write p.md-dense {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ---------- 强调 ---------- */
+#write strong {
+  font-weight: 500;
+  color: var(--text-near-black);
+}
+
+#write em {
+  font-style: italic;
+  color: var(--text-olive);
+}
+
+/* 数字强调 · 品牌色，不用粗体 */
+#write strong[data-number],
+#write .md-num {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 链接 ---------- */
+#write a {
+  color: var(--brand);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tag-22);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#write a:hover {
+  color: var(--brand-light);
+  border-bottom-color: var(--brand);
+}
+
+/* ---------- 引用 ---------- */
+/* 规范：左 2pt 品牌色实线 + olive 色 */
+#write blockquote {
+  border-left: 2px solid var(--brand);
+  background-color: var(--bg-ivory);
+  padding: 12px 20px;
+  margin: 1.5em 0;
+  color: var(--text-olive);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#write blockquote p {
+  margin-bottom: 0.5em;
+  color: var(--text-olive);
+}
+
+#write blockquote strong {
+  color: var(--brand);
+}
+
+#write blockquote blockquote {
+  border-left-color: var(--text-stone);
+}
+
+/* ---------- 列表 · Dash List ---------- */
+/* 规范：短横线代替圆点 · 更书卷气 */
+#write ul,
+#write ol {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+#write ul {
+  list-style-type: none;
+}
+
+#write ul li {
+  position: relative;
+  padding-left: 0.5em;
+  margin-bottom: 0.4em;
+}
+
+#write ul li::before {
+  content: "–";
+  position: absolute;
+  left: -1.2em;
+  color: var(--text-stone);
+  font-family: var(--font-sans);
+}
+
+/* 嵌套列表 */
+#write ul ul {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+#write ol {
+  list-style-type: decimal;
+}
+
+#write ol li {
+  margin-bottom: 0.4em;
+  padding-left: 0.3em;
+}
+
+/* 有序列表数字用 serif + brand 色 */
+#write ol li::marker {
+  font-family: var(--font-serif);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+#write li p {
+  margin-bottom: 0.3em;
+}
+
+/* ---------- 行内代码 ---------- */
+#write code,
+tt {
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background-color: #EEF2F7;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--brand);
+  margin: 0 2px;
+}
+
+/* ---------- 代码块 · Code Block ---------- */
+#write .md-fences {
+  font-size: 0.88em;
+  margin: 0.2em 0;
+  padding: 0.5em;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  background-color: var(--bg-ivory);
+  color: var(--text-dark-warm);
+  border: none;
+  text-shadow: none;
+}
+
+.md-fences .code-tooltip {
+  background-color: var(--bg-ivory);
+}
+
+/* CodeMirror 编辑器 */
+.cm-s-inner.CodeMirror {
+  background-color: var(--bg-ivory);
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .CodeMirror-gutters {
+  background: var(--bg-ivory);
+  color: var(--text-stone);
+  border: none;
+}
+
+.cm-s-inner .CodeMirror-linenumber {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .CodeMirror-guttermarker {
+  color: var(--text-olive);
+}
+
+.cm-s-inner .CodeMirror-guttermarker-subtle {
+  color: var(--text-stone);
+}
+
+/* 光标 */
+.cm-s-inner .CodeMirror-cursor {
+  border-left: 1px solid var(--text-dark-warm);
+}
+
+.cm-s-inner div.CodeMirror-cursor {
+  border-left: 1px solid var(--brand);
+}
+
+/* 选中文字 */
+.cm-s-inner .CodeMirror-selected {
+  background: var(--tag-18) !important;
+}
+
+.cm-s-inner .CodeMirror-selectedtext {
+  background: var(--tag-18) !important;
+}
+
+.cm-s-inner.CodeMirror-focused div.CodeMirror-selected {
+  background: var(--tag-18);
+}
+
+.cm-s-inner .CodeMirror-line::selection,
+.cm-s-inner .CodeMirror-line > span::selection,
+.cm-s-inner .CodeMirror-line > span > span::selection {
+  background: var(--tag-18);
+}
+
+/* ---------- 语法高亮 · Warm Tones ---------- */
+.cm-s-inner .cm-keyword {
+  color: var(--brand);
+  font-weight: 500;
+}
+
+.cm-s-inner .cm-comment {
+  color: var(--text-stone);
+  font-style: italic;
+}
+
+.cm-s-inner .cm-string {
+  color: #6b5b3a;
+}
+
+.cm-s-inner .cm-string-2 {
+  color: #7a6a4a;
+}
+
+.cm-s-inner .cm-number {
+  color: var(--brand);
+}
+
+.cm-s-inner .cm-tag {
+  color: var(--brand);
+}
+
+.cm-s-inner .cm-attribute {
+  color: var(--text-olive);
+}
+
+.cm-s-inner .cm-variable {
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .cm-variable-2 {
+  color: #4a5a3a;
+}
+
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-type {
+  color: #5a4a3a;
+}
+
+.cm-s-inner .cm-def {
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .cm-operator {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .cm-builtin {
+  color: #6b5b3a;
+}
+
+.cm-s-inner .cm-property {
+  color: var(--text-dark-warm);
+}
+
+.cm-s-inner .cm-atom {
+  color: var(--brand);
+}
+
+.cm-s-inner .cm-meta {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .cm-qualifier {
+  color: var(--text-olive);
+}
+
+.cm-s-inner .cm-bracket {
+  color: var(--text-stone);
+}
+
+.cm-s-inner .cm-link {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.cm-s-inner .cm-error {
+  color: var(--error);
+}
+
+.cm-s-inner .CodeMirror-matchingbracket {
+  text-decoration: underline;
+  color: var(--brand) !important;
+}
+
+/* ---------- 表格 ---------- */
+#write table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--ring-warm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+#write th {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  padding: 10px 16px;
+  background-color: var(--bg-warm-sand);
+  color: var(--text-near-black);
+  border-bottom: 1.5px solid var(--border-warm);
+}
+
+#write td {
+  padding: 8px 16px;
+  color: var(--text-dark-warm);
+  border-bottom: 0.5px solid var(--border-warm);
+}
+
+#write tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#write tbody tr:hover {
+  background-color: var(--bg-ivory);
+}
+
+/* ---------- 图片 ---------- */
+#write img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--whisper-shadow);
+  margin: 1.5em auto;
+  display: block;
+}
+
+#write .image-caption {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-stone);
+  margin-top: -1em;
+  margin-bottom: 1.5em;
+  font-style: italic;
+}
+
+/* ---------- 分隔线 ---------- */
+/* 规范：0.5pt 暖灰虚线 或 2.5pt 品牌色左侧竖线 */
+#write hr {
+  border: none;
+  height: 0;
+  border-top: 0.5px dashed var(--border-warm);
+  background: none;
+  margin: 2.5em 0;
+}
+
+/* 品牌竖线分隔 · 用于 blockquote 或自定义容器 */
+#write hr.md-brand-line {
+  border: none;
+  height: auto;
+  border-top: none;
+  border-left: 2.5px solid var(--brand);
+  padding-left: 16px;
+  margin: 2em 0;
+}
+
+/* ---------- 任务列表 ---------- */
+#write .task-list-item {
+  list-style: none;
+}
+
+#write .task-list-item input[type="checkbox"] {
+  accent-color: var(--brand);
+  margin-right: 6px;
+}
+
+/* 任务列表复选框样式 */
+.md-task-list-item:hover > input:before,
+input[type='checkbox']:hover:before {
+  background-color: var(--bg-warm-sand);
+}
+
+.task-list-item input::before {
+  border: 1.2px solid var(--brand);
+  background-color: var(--bg-parchment);
+}
+
+.task-list-item input:checked::before {
+  color: var(--bg-parchment);
+  font-weight: 600;
+  background-color: var(--brand);
+}
+
+.task-list-done {
+  color: var(--text-stone);
+}
+
+/* ---------- 标记高亮 ---------- */
+#write mark {
+  background-color: var(--tag-18);
+  color: var(--text-near-black);
+  padding: 2px 4px;
+  border-radius: var(--radius-xs);
+}
+
+/* ---------- 脚注 ---------- */
+#write .footnote {
+  font-size: 0.85em;
+  color: var(--text-stone);
+}
+
+#write .footnotes {
+  font-size: 0.85em;
+  color: var(--text-stone);
+}
+
+#write .md-footnote {
+  color: var(--text-stone);
+  background-color: var(--bg-ivory);
+  padding: 2px 4px;
+  border-radius: var(--radius-xs);
+  font-size: 0.85em;
+}
+
+/* ---------- 数学公式 ---------- */
+#write .math-block {
+  background-color: var(--bg-ivory);
+  border: 0.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+
+/* ---------- 目录 ---------- */
+#write .md-toc-content {
+  font-family: var(--font-sans);
+  color: var(--text-dark-warm);
+  font-size: 14px;
+}
+
+#write .md-toc-content a {
+  color: var(--text-dark-warm);
+  text-decoration: none;
+  border-bottom: none;
+}
+
+#write .md-toc-content a:hover {
+  color: var(--brand);
+}
+
+/* ---------- YAML Front Matter ---------- */
+#write pre.md-meta-block {
+  background-color: var(--bg-ivory) !important;
+  border: 0.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-bottom: 2em;
+  font-size: 12px;
+  color: var(--text-stone);
+}
+
+/* ---------- 删除线 ---------- */
+#write del {
+  color: var(--text-stone);
+  text-decoration: line-through;
+}
+
+/* ---------- 上标 / 下标 ---------- */
+#write sup,
+#write sub {
+  font-size: 0.75em;
+  color: var(--text-stone);
+}
+
+/* ============================================================
+   UI 元素
+   ============================================================ */
+
+/* 侧边栏 */
+.sidebar {
+  background-color: var(--bg-ivory);
+  border-right: 0.5px solid var(--border-warm);
+}
+
+.sidebar .sidebar-content {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-dark-warm);
+}
+
+.sidebar .sidebar-content .file-tree-item.active {
+  background-color: var(--tag-22);
+  color: var(--brand);
+}
+
+.sidebar .sidebar-content .file-tree-item:hover {
+  background-color: var(--bg-warm-sand);
+}
+
+/* 大纲 */
+#outline-content {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-dark-warm);
+}
+
+#outline-content .outline-item.active {
+  color: var(--brand);
+  background-color: var(--tag-18);
+  border-radius: var(--radius-xs);
+}
+
+/* 状态栏 */
+.status-bar {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-stone);
+  background-color: var(--bg-ivory);
+  border-top: 0.5px solid var(--border-warm);
+}
+
+/* 模态弹窗 */
+.modal-dialog {
+  background-color: var(--bg-ivory);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--whisper-shadow);
+}
+
+.modal-dialog .modal-header {
+  font-family: var(--font-serif);
+  color: var(--text-near-black);
+}
+
+.modal-dialog .btn-primary {
+  background-color: var(--brand);
+  color: var(--bg-ivory);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+}
+
+.modal-dialog .btn-primary:hover {
+  background-color: var(--brand-light);
+}
+
+.modal-dialog .btn-default {
+  background-color: var(--bg-warm-sand);
+  color: var(--text-dark-warm);
+  border-radius: var(--radius-md);
+}
+
+/* 按钮通用 */
+.btn:hover,
+.button-hover,
+.md-image-btn:hover {
+  background-color: var(--bg-warm-sand);
+}
+
+.menu-style-btn:hover {
+  background-color: var(--bg-warm-sand);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--bg-warm-sand);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-stone);
+}
+
+/* 选中文本 */
+::selection {
+  background-color: var(--tag-30);
+  color: var(--text-near-black);
+}
+
+/* 源码模式 */
+#typora-source {
+  background-color: var(--bg-parchment);
+  color: var(--text-dark-warm);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 源码模式语法高亮 */
+.cm-s-typora-default .cm-header {
+  color: var(--brand);
+}
+
+.cm-s-typora-default .cm-link {
+  color: var(--brand);
+}
+
+/* Admonition / 提示框 */
+#write .md-alert-note {
+  background-color: var(--tag-08);
+  border-left: 3px solid var(--brand);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  margin: 1.5em 0;
+}
+
+#write .md-alert-warning {
+  background-color: #fdf6e9;
+  border-left: 3px solid var(--warning);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  margin: 1.5em 0;
+}
+
+#write .md-alert-important {
+  background-color: var(--tag-14);
+  border-left: 3px solid var(--brand-light);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  margin: 1.5em 0;
+}
+
+#write .md-alert-caution {
+  background-color: #fdf0f0;
+  border-left: 3px solid var(--error);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  margin: 1.5em 0;
+}
+
+#write .md-alert-tip {
+  background-color: #f0f7f0;
+  border-left: 3px solid var(--success);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  margin: 1.5em 0;
+}
+
+/* 代码块语言标签 */
+#write pre.md-fences .md-lang {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-stone);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--bg-warm-sand);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+
+/* Mermaid / 图表 */
+#write .md-diagram-panel {
+  background-color: var(--bg-ivory);
+  border: 0.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+}
+
+/* 快速打开 */
+#typora-quick-open-input {
+  background-color: var(--bg-ivory);
+  border: 0.5px solid var(--border-warm);
+}
+
+#typora-quick-open-input input {
+  color: var(--text-dark-warm);
+}
+
+/* 拖拽提示 */
+#write .drop-overlay {
+  background-color: var(--tag-08);
+  border: 2px dashed var(--brand);
+}
+
+/* 链接预览 */
+#ty-tooltip {
+  color: var(--text-dark-warm);
+  background-color: var(--bg-ivory);
+  border: 0.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+/* 弹窗 */
+.footnote-tooltip {
+  color: var(--text-dark-warm);
+  background-color: var(--bg-ivory);
+  border: 0.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+}
+
+/* 搜索框 */
+#file-library-search-input {
+  background-color: var(--bg-ivory);
+  border: 0.5px solid var(--border-warm);
+  color: var(--text-dark-warm);
+  font-family: var(--font-sans);
+}
+
+/* ============================================================
+   Kami 增强效果
+   ============================================================ */
+
+/* 引用内标题增强 */
+#write blockquote h1,
+#write blockquote h2,
+#write blockquote h3,
+#write blockquote h4 {
+  color: var(--brand);
+}
+
+/* 引用内代码 */
+#write blockquote code {
+  background-color: var(--bg-warm-sand);
+}
+
+/* Grid Table */
+#write .md-grid-board {
+  border: 0.5px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+
+#write .md-grid-board td,
+#write .md-grid-board th {
+  border: 0.5px solid var(--border-warm);
+}
+
+/* 文件嵌入 */
+#write .md-embed {
+  border: 0.5px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-ivory);
+}
+
+/* ============================================================
+   Kami 组件 · 特殊卡片 / Metric / Ghost 按钮
+   ============================================================ */
+
+/* 特殊卡片 · border: 0.5pt solid var(--brand) 或 border-left: 3pt */
+/* 使用方式：在 blockquote 上添加 class 或通过 HTML 块 */
+#write blockquote.md-brand-card {
+  border: 0.5px solid var(--brand);
+  border-left: 3px solid var(--brand);
+  background-color: var(--bg-ivory);
+  border-radius: var(--radius-md);
+}
+
+/* Metric 数据卡 · ivory 底 + 8pt 圆角 + serif 大数字（油墨蓝）+ sans 小标签 */
+/* 使用方式：<strong class="md-metric-value">6</strong>文档类型 */
+#write strong.md-metric-value {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--brand);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ghost 按钮 · 透明底 + 品牌色边框 */
+/* 用于模态弹窗中的第三种按钮变体 */
+.modal-dialog .btn-ghost {
+  background-color: transparent;
+  color: var(--brand);
+  border: 0.5px solid var(--brand);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+}
+
+.modal-dialog .btn-ghost:hover {
+  background-color: var(--tag-08);
+}
+
+/* ---------- 打印 ---------- */
+@page {
+  margin: 20mm;
+  background: var(--bg-parchment);
+}
+
+@media print {
+  html,
+  body,
+  #write {
+    background-color: var(--bg-parchment) !important;
+  }
+
+  #write {
+    padding: 0;
+    max-width: none;
+  }
+
+  /* 代码块：只给外层容器加边框和背景，内部行不加 */
+  #write .md-fences {
+    box-shadow: none;
+    border: 0.5px solid var(--border-warm);
+    background-color: var(--bg-ivory);
+    text-align: left;
+    font-size: 0.82em;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  #write .md-fences code,
+  #write .md-fences pre,
+  .cm-s-inner .CodeMirror-line,
+  .cm-s-inner .CodeMirror-line-like {
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* 禁止内部 pre/code 行级元素出现边框 */
+  #write pre {
+    box-shadow: none;
+    border: none;
+  }
+
+  #write pre code {
+    border: none;
+  }
+
+  #write img {
+    box-shadow: none;
+  }
+
+  #write table {
+    box-shadow: var(--ring-warm);
+  }
+}
